@@ -26,6 +26,8 @@ export interface VerifiedProduct {
     slug: string;
     categoryId: string;
     categoryTitleKu: string;
+    categoryTitleEn?: string;
+    categoryTitleAr?: string;
     titleKu: string;
     titleEn: string;
     titleAr?: string;
@@ -1342,6 +1344,8 @@ export const lightingProducts: VerifiedProduct[] = [
         slug: "lighting",
         categoryId: "lighting",
         categoryTitleKu: "لایتی ڕووناکی",
+        categoryTitleEn: "Lighting",
+        categoryTitleAr: "الإضاءة",
         titleKu: "لایتی ڕووناکی هونەری",
         titleEn: "Artistic Ambient Lighting",
         titleAr: "إضاءة فنية",
@@ -1390,6 +1394,8 @@ export const shelvesProducts: VerifiedProduct[] = [
         slug: "shelves",
         categoryId: "shelves",
         categoryTitleKu: "ڕەفەکان",
+        categoryTitleEn: "Shelves",
+        categoryTitleAr: "الرفوف",
         titleKu: "ڕەفەی ئەندازیاری و مۆدێرن",
         titleEn: "Modern Engineering Shelves",
         titleAr: "رفوف هندسية عصرية",
@@ -1539,7 +1545,7 @@ export function localizeProduct(product: VerifiedProduct, language: Language): L
         const category = getCategoryBySlug(product.categoryId);
         return {
             title: product.titleAr ?? product.titleEn,
-            categoryTitle: category?.titleAr ?? category?.titleEn ?? product.categoryTitleKu,
+            categoryTitle: category?.titleAr ?? product.categoryTitleAr ?? category?.titleEn ?? product.categoryTitleEn ?? product.categoryTitleKu,
             productFamily: product.productFamilyAr ?? product.productFamilyEn ?? null,
             modelCode: product.modelCodeAr ?? product.modelCodeEn ?? product.modelCode ?? null,
             shortDescription: product.shortDescriptionAr ?? product.shortDescriptionEn,
@@ -1559,7 +1565,7 @@ export function localizeProduct(product: VerifiedProduct, language: Language): L
         title: isKu ? product.titleKu : product.titleEn,
         categoryTitle: isKu
             ? product.categoryTitleKu
-            : category?.titleEn ?? product.categoryTitleKu,
+            : category?.titleEn ?? product.categoryTitleEn ?? product.categoryTitleKu,
         productFamily: isKu
             ? product.productFamilyKu ?? null
             : product.productFamilyEn ?? null,

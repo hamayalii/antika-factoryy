@@ -32,8 +32,7 @@ import { ContactModalProvider, useContactModal } from "./contexts/ContactModalCo
 import { LanguageProvider, useLanguage } from "./contexts/LanguageContext";
 import type { TranslationKey } from "./i18n/translations";
 import { SPECIAL_WORKS_ITEMS, type SpecialWorkItem } from "./data/specialWorksData";
-import { ARTWORKS_DATA } from "./data/artworksData";
-import { ArtworksSection } from "./components/ArtworksSection";
+import { ARTWORKS_DATA, getLocalized } from "./data/artworksData";
 import { SelectiveHydration } from "./components/SelectiveHydration";
 import { Typewriter } from "./components/ui/Typewriter";
 import {
@@ -258,7 +257,6 @@ const KOSHK_ITEMS = [
   { id: "am-r", labelKey: "menu.koshk.am-r", path: "/products/am-r", isComingSoon: false },
 ] as const;
 
-const ARTWORK_ITEMS = ARTWORKS_DATA;
 
 function Header({
   active,
@@ -268,7 +266,7 @@ function Header({
   onNav: (id: string) => void;
 }) {
   const { openContactModal } = useContactModal();
-  const { t, dir } = useLanguage();
+  const { t, dir, language } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -325,46 +323,6 @@ function Header({
   const isSpecialWorksActive = (
     (location.pathname === "/" && isSpecialWorksInView) ||
     isSpecialWorksRouteActive
-  );
-
-  const [isArtworksInView, setIsArtworksInView] = useState(false);
-
-  // Dedicated scroll-spy observer: active ONLY while artworks is in the viewport/active zone
-  useEffect(() => {
-    if (location.pathname !== "/") {
-      setIsArtworksInView(false);
-      return;
-    }
-
-    let obs: IntersectionObserver | null = null;
-    const observeElement = () => {
-      const el = document.getElementById("artworks");
-      if (!el) return;
-
-      obs = new IntersectionObserver(
-        ([entry]) => {
-          setIsArtworksInView(entry.isIntersecting);
-        },
-        {
-          rootMargin: "-20% 0px -35% 0px",
-          threshold: 0.1,
-        }
-      );
-      obs.observe(el);
-    };
-
-    const timer = setTimeout(observeElement, 50);
-
-    return () => {
-      clearTimeout(timer);
-      if (obs) obs.disconnect();
-    };
-  }, [location.pathname]);
-
-  const isArtworksActive = (
-    (location.pathname === "/" && isArtworksInView) ||
-    location.hash === "#artworks" ||
-    location.search.includes("artwork=")
   );
 
   useEffect(() => {
@@ -528,7 +486,7 @@ function Header({
                       (n.id === 'cabins' && (location.pathname.includes('/products/zl') || location.pathname.includes('/products/pl') || location.pathname.includes('/products/concrete-house-model') || location.pathname.includes('/products/standard-house') || location.pathname.includes('/products/garden-house') || location.pathname.includes('/products/cabin-house') || location.pathname.includes('/products/concrete-house'))) ||
                       (n.id === 'koshk' && (location.pathname.includes('/products/koshk') || location.pathname.includes('/products/ka-') || location.pathname.includes('/products/am-'))) ||
                       (n.id === 'specialWorks' && isSpecialWorksActive) ||
-                      (n.id === 'artworks' && (location.pathname.includes('/products/lighting') || location.pathname.includes('/products/shelves') || isArtworksActive))
+                      (n.id === 'artworks' && (location.pathname.includes('/products/lighting') || location.pathname.includes('/products/shelves')))
                       ? "active"
                       : isOverlay ? "text-white/90 hover:text-white" : "text-gray-600 hover:text-gray-900"
                       }`}
@@ -575,24 +533,34 @@ function Header({
                           {item.isComingSoon && <span className="ms-2 text-[11px] text-gray-500">- {t("common.comingSoonShort")}</span>}
                         </Link>
                       ))}
-                      {n.id === 'artworks' && ARTWORKS_DATA.map((item) => (
-                        <Link
-                          key={item.id}
-                          to={item.path}
-                          onClick={() => {
-                            setOpenDropdown(null);
-                            if (item.path.includes('#artworks')) {
-                              const element = document.getElementById('artworks');
-                              if (element) {
-                                element.scrollIntoView({ behavior: 'smooth' });
-                              }
-                            }
-                          }}
-                          className="block px-4 py-2 text-[13px] font-medium text-gray-700 hover:bg-gray-50 hover:text-brand transition-colors focus-visible:bg-gray-50 focus-visible:text-brand focus:outline-none"
-                        >
-                          {item.title}
-                        </Link>
-                      ))}
+                      {n.id === 'artworks' && ARTWORKS_DATA.map((item) => {
+                        const itemTitle = getLocalized(item.title, language);
+                        if (item.hasPage) {
+                          return (
+                            <Link
+                              key={item.id}
+                              to={item.path}
+                              onClick={() => setOpenDropdown(null)}
+                              className="block px-4 py-2 text-[13px] font-medium text-gray-700 hover:bg-gray-50 hover:text-brand transition-colors focus-visible:bg-gray-50 focus-visible:text-brand focus:outline-none"
+                            >
+                              {itemTitle}
+                            </Link>
+                          );
+                        }
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              setOpenDropdown(null);
+                              openContactModal(t("artworks.contactPrefill", { title: itemTitle }));
+                            }}
+                            className="block w-full text-start px-4 py-2 text-[13px] font-medium text-gray-700 hover:bg-gray-50 hover:text-brand transition-colors focus-visible:bg-gray-50 focus-visible:text-brand focus:outline-none"
+                          >
+                            {itemTitle}
+                          </button>
+                        );
+                      })}
                       {n.id === 'cabins' && CABIN_ITEMS.map((item) => (
                         <Link
                           key={item.id}
@@ -738,25 +706,38 @@ function Header({
                         {item.isComingSoon && <span className="ms-2 text-[10.5px] text-gray-500">- {t("common.comingSoon")}</span>}
                       </Link>
                     ))}
-                    {n.id === 'artworks' && ARTWORKS_DATA.map((item) => (
-                      <Link
-                        key={item.id}
-                        to={item.path}
-                        onClick={() => {
-                          setOpen(false);
-                          setMobileDropdowns({});
-                          if (item.path.includes('#artworks')) {
-                            const element = document.getElementById('artworks');
-                            if (element) {
-                              element.scrollIntoView({ behavior: 'smooth' });
-                            }
-                          }
-                        }}
-                        className="text-[12.5px] text-gray-600 hover:text-brand transition-colors py-1.5"
-                      >
-                        {item.title}
-                      </Link>
-                    ))}
+                    {n.id === 'artworks' && ARTWORKS_DATA.map((item) => {
+                      const itemTitle = getLocalized(item.title, language);
+                      if (item.hasPage) {
+                        return (
+                          <Link
+                            key={item.id}
+                            to={item.path}
+                            onClick={() => {
+                              setOpen(false);
+                              setMobileDropdowns({});
+                            }}
+                            className="text-[12.5px] text-gray-600 hover:text-brand transition-colors py-1.5"
+                          >
+                            {itemTitle}
+                          </Link>
+                        );
+                      }
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => {
+                            setOpen(false);
+                            setMobileDropdowns({});
+                            openContactModal(t("artworks.contactPrefill", { title: itemTitle }));
+                          }}
+                          className="text-[12.5px] text-gray-600 hover:text-brand transition-colors py-1.5 text-start w-full"
+                        >
+                          {itemTitle}
+                        </button>
+                      );
+                    })}
                     {n.id === 'cabins' && CABIN_ITEMS.map((item) => (
                       <Link
                         key={item.id}
@@ -2163,9 +2144,6 @@ function HomePage({ onMediaLoaded }: { onMediaLoaded?: () => void }) {
       <SelectiveHydration threshold={0.1} rootMargin="0px 0px 400px 0px">
         <SpecialFeatures />
       </SelectiveHydration>
-      <SelectiveHydration threshold={0.1} rootMargin="0px 0px 400px 0px">
-        <ArtworksSection />
-      </SelectiveHydration>
       <SlantedBanner />
       <SelectiveHydration threshold={0.1} rootMargin="0px 0px 400px 0px">
         <Process />
@@ -2330,7 +2308,7 @@ function AppContent() {
   useEffect(() => {
     if (location.pathname !== "/") return;
 
-    const ids = ["home", "special-works", "artworks", "products", "works", "contact"];
+    const ids = ["home", "special-works", "products", "works", "contact"];
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -2340,8 +2318,6 @@ function AppContent() {
                 ? "products"
                 : e.target.id === "special-works"
                 ? "specialWorks"
-                : e.target.id === "artworks"
-                ? "artworks"
                 : e.target.id
             );
           }

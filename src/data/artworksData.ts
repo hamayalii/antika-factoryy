@@ -1,3 +1,5 @@
+import type { Language } from "../i18n/languages";
+
 /**
  * Shared single source of truth for "کارە هونەرییەکان" (Artworks / Projects).
  *
@@ -6,13 +8,20 @@
  * 2. ڕەفەکان -> /products/shelves
  *
  * Plus the 16 project/craft disciplines:
- * - Each item preserves exact Kurdish Sorani name.
+ * - Each item provides localized titles in Kurdish (ku), Arabic (ar), and English (en).
  * - Image properties explicitly set to null/empty values where applicable.
  */
 
+export interface LocalizedText {
+  ku: string;
+  ar: string;
+  en: string;
+  [key: string]: string;
+}
+
 export interface ArtworkItem {
   id: string;
-  title: string;
+  title: LocalizedText;
   imageUrl: null;
   thumbnail: "";
   cover_image: false;
@@ -22,10 +31,26 @@ export interface ArtworkItem {
   hasPage?: boolean;
 }
 
+/**
+ * Returns localized string for field with fallback to Kurdish.
+ */
+export function getLocalized(
+  field: LocalizedText | string | undefined | null,
+  lang: Language | string
+): string {
+  if (!field) return "";
+  if (typeof field === "string") return field;
+  return field[lang] || field.ku || "";
+}
+
 export const ARTWORKS_DATA: ArtworkItem[] = [
   {
     id: "lighting",
-    title: "ستوونەکانی ڕووناکی",
+    title: {
+      ku: "ستوونەکانی ڕووناکی",
+      ar: "أعمدة الإضاءة",
+      en: "Lighting Columns",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
@@ -36,7 +61,11 @@ export const ARTWORKS_DATA: ArtworkItem[] = [
   },
   {
     id: "shelves",
-    title: "ڕەفەکان",
+    title: {
+      ku: "ڕەفەکان",
+      ar: "الرفوف",
+      en: "Shelves",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
@@ -47,162 +76,226 @@ export const ARTWORKS_DATA: ArtworkItem[] = [
   },
   {
     id: "cooling-systems",
-    title: "سیستەمەکانی ساردکردنەوە",
+    title: {
+      ku: "سیستەمەکانی ساردکردنەوە",
+      ar: "أنظمة التبريد",
+      en: "Cooling Systems",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=cooling-systems#artworks",
+    path: "/?artwork=cooling-systems",
   },
   {
     id: "wood-works",
-    title: "کارە دارینەکان",
+    title: {
+      ku: "کارە دارینەکان",
+      ar: "الأعمال الخشبية",
+      en: "Woodworks",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=wood-works#artworks",
+    path: "/?artwork=wood-works",
   },
   {
     id: "metal-works",
-    title: "کارە ئاسنینەکان",
+    title: {
+      ku: "کارە ئاسنینەکان",
+      ar: "الأعمال المعدنية",
+      en: "Metalworks",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=metal-works#artworks",
+    path: "/?artwork=metal-works",
   },
   {
     id: "conference-hall-equipment",
-    title: "ئامێرەکانی هۆڵی کۆبوونەوە",
+    title: {
+      ku: "ئامێرەکانی هۆڵی کۆبوونەوە",
+      ar: "تجهيزات قاعات المؤتمرات",
+      en: "Conference Hall Equipment",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=conference-hall-equipment#artworks",
+    path: "/?artwork=conference-hall-equipment",
   },
   {
     id: "outdoor-seating",
-    title: "شوێنی دانیشتنی دەرەوە",
+    title: {
+      ku: "شوێنی دانیشتنی دەرەوە",
+      ar: "جلسات خارجية",
+      en: "Outdoor Seating",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=outdoor-seating#artworks",
+    path: "/?artwork=outdoor-seating",
   },
   {
     id: "exhaust-ventilation",
-    title: "ئامێرەکانی بەتاڵکردنەوە / هەواکێش",
+    title: {
+      ku: "ئامێرەکانی بەتاڵکردنەوە / هەواکێش",
+      ar: "أنظمة التهوية والشفط",
+      en: "Exhaust & Ventilation Systems",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=exhaust-ventilation#artworks",
+    path: "/?artwork=exhaust-ventilation",
   },
   {
     id: "kitchen-decor",
-    title: "دیکۆری چێشتخانەکان",
+    title: {
+      ku: "دیکۆری چێشتخانەکان",
+      ar: "ديكور المطابخ",
+      en: "Kitchen Decor",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=kitchen-decor#artworks",
+    path: "/?artwork=kitchen-decor",
   },
   {
     id: "contracting-and-decor",
-    title: "بەڵێندەرایەتی و دیکۆر",
+    title: {
+      ku: "بەڵێندەرایەتی و دیکۆر",
+      ar: "المقاولات والديكور",
+      en: "Contracting & Decor",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=contracting-and-decor#artworks",
+    path: "/?artwork=contracting-and-decor",
   },
   {
     id: "auxiliary-medical-devices",
-    title: "ئامێرە پزیشکییە یارمەتیدەرەکان",
+    title: {
+      ku: "ئامێرە پزیشکییە یارمەتیدەرەکان",
+      ar: "الأجهزة الطبية المساعدة",
+      en: "Auxiliary Medical Devices",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=auxiliary-medical-devices#artworks",
+    path: "/?artwork=auxiliary-medical-devices",
   },
   {
     id: "ramadan-and-annual-events-seating",
-    title: "دانیشتنەکانی تایبەت بە ڕەمەزان و بۆنە ساڵانەکان",
+    title: {
+      ku: "دانیشتنەکانی تایبەت بە ڕەمەزان و بۆنە ساڵانەکان",
+      ar: "جلسات خاصة برمضان والفعاليات السنوية",
+      en: "Ramadan & Annual Events Seating",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=ramadan-and-annual-events-seating#artworks",
+    path: "/?artwork=ramadan-and-annual-events-seating",
   },
   {
     id: "logistics-trolleys-and-scaffolding",
-    title: "عەرەبانە لۆجستییەکان و ئەسکەلەکان",
+    title: {
+      ku: "عەرەبانە لۆجستییەکان و ئەسکەلەکان",
+      ar: "عربات لوجستية وسقالات",
+      en: "Logistics Trolleys & Scaffolding",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=logistics-trolleys-and-scaffolding#artworks",
+    path: "/?artwork=logistics-trolleys-and-scaffolding",
   },
   {
     id: "hotel-and-restaurant-supplies",
-    title: "پێداویستییەکانی هۆتێل و چێشتخانە",
+    title: {
+      ku: "پێداویستییەکانی هۆتێل و چێشتخانە",
+      ar: "مستلزمات الفنادق والمطاعم",
+      en: "Hotel & Restaurant Supplies",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=hotel-and-restaurant-supplies#artworks",
+    path: "/?artwork=hotel-and-restaurant-supplies",
   },
   {
     id: "doors",
-    title: "دەرگاکان",
+    title: {
+      ku: "دەرگاکان",
+      ar: "الأبواب",
+      en: "Doors",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=doors#artworks",
+    path: "/?artwork=doors",
   },
   {
     id: "renovation-and-maintenance-works",
-    title: "کارەکانی چاککردنەوە",
+    title: {
+      ku: "کارەکانی چاککردنەوە",
+      ar: "أعمال التجديد والصيانة",
+      en: "Renovation & Maintenance Works",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=renovation-and-maintenance-works#artworks",
+    path: "/?artwork=renovation-and-maintenance-works",
   },
   {
     id: "canopies-and-ceilings",
-    title: "سابات و سەقفەکان",
+    title: {
+      ku: "سابات و سەقفەکان",
+      ar: "المظلات والأسقف",
+      en: "Canopies & Ceilings",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=canopies-and-ceilings#artworks",
+    path: "/?artwork=canopies-and-ceilings",
   },
   {
     id: "gardens",
-    title: "باخچەکان",
+    title: {
+      ku: "باخچەکان",
+      ar: "الحدائق",
+      en: "Gardens",
+    },
     imageUrl: null,
     thumbnail: "",
     cover_image: false,
     image: null,
     images: [],
-    path: "/?artwork=gardens#artworks",
+    path: "/?artwork=gardens",
   },
 ];

@@ -416,6 +416,9 @@ export const ku = {
   /* ---------------- Verification placeholder ---------------- */
   "product.verificationPlaceholder": "زانیاریی وردی ئەم بەرهەمە بە زوویی زیاد دەکرێت.",
 
+  /* ---------------- Artworks ---------------- */
+  "artworks.contactPrefill": "سڵاو، دەمەوێت زانیاری وەربگرم دەربارەی پڕۆژەی ({title}) لە کارگەی ئەنتیکا.",
+
 } as const;
 
 export type TranslationKey = keyof typeof ku;
@@ -822,6 +825,9 @@ export const en: Record<TranslationKey, string> = {
 
   /* ---------------- Verification placeholder ---------------- */
   "product.verificationPlaceholder": "Detailed information about this product will be added soon.",
+
+  /* ---------------- Artworks ---------------- */
+  "artworks.contactPrefill": "Hello, I would like to get information about the ({title}) project at Antika Factory.",
 
 };
 
@@ -1230,6 +1236,9 @@ export const ar: Partial<Record<TranslationKey, string>> = {
 
   /* ---------------- Verification placeholder ---------------- */
   "product.verificationPlaceholder": "سيتم إضافة المعلومات التفصيلية عن هذا المنتج قريباً.",
+
+  /* ---------------- Artworks ---------------- */
+  "artworks.contactPrefill": "مرحباً، أود الحصول على معلومات حول مشروع ({title}) في مصنع أنتيكا.",
 
 };
 
