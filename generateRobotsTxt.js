@@ -5,11 +5,16 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Load environment variables
-const siteUrl = process.env.VITE_SITE_URL || 'https://antika-factory.netlify.app';
+// Load environment variables (SITE_URL is the canonical public origin)
+const siteUrl = (
+  process.env.SITE_URL ||
+  process.env.VITE_SITE_URL ||
+  'https://antika-factory.netlify.app'
+).replace(/\/+$/, '');
 
 const robotsTxtContent = `User-agent: *
 Disallow: /admin/
+Disallow: /data/
 Allow: /
 Allow: /llms.txt
 

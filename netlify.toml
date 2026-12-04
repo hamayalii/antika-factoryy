@@ -52,6 +52,15 @@
     Cache-Control = "public, max-age=15552000, stale-while-revalidate=86400, stale-if-error=604800"
     X-Content-Type-Options = "nosniff"
 
+# Public machine-readable catalog (generated at build time)
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Cache-Control = "public, max-age=300"
+    Access-Control-Allow-Origin = "*"
+    X-Robots-Tag = "noindex"
+
 # Agentic resource files with proper MIME types
 [[headers]]
   for = "/ai-catalog.json"
@@ -82,6 +91,12 @@
     X-XSS-Protection = "1; mode=block"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# The generated catalog lives in dist/data/ and is served as a static file.
+# Netlify serves matching static files before unforced redirects, so
+# /data/units.json and /data/units.schema.json never reach the SPA fallback
+# below. No self-referencing /data/* rewrite is needed (same-path rewrites are
+# ignored by Netlify anyway).
 
 # Serve static agentic files directly (no SPA redirect)
 [[redirects]]

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Layers } from "lucide-react";
-import type { ProductCategory } from "../data/productData";
+import type { ProductCategory } from "../data/units";
 
 interface ProductCategoryCardProps {
   category: ProductCategory;

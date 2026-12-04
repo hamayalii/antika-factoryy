@@ -31,8 +31,8 @@ import { LanguageSwitcher } from "./components/LanguageSwitcher";
 import { ContactModalProvider, useContactModal } from "./contexts/ContactModalContext";
 import { LanguageProvider, useLanguage } from "./contexts/LanguageContext";
 import type { TranslationKey } from "./i18n/translations";
-import { SPECIAL_WORKS_ITEMS, type SpecialWorkItem } from "./data/specialWorksData";
-import { ARTWORKS_DATA, getLocalized } from "./data/artworksData";
+import { SPECIAL_WORKS_ITEMS, type SpecialWorkItem } from "./data/units";
+import { ARTWORKS_DATA, getLocalized } from "./data/units";
 import { SelectiveHydration } from "./components/SelectiveHydration";
 import { Typewriter } from "./components/ui/Typewriter";
 import {

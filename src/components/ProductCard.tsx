@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Sparkles, Ruler, Clock } from "lucide-react";
-import { localizeProduct, type VerifiedProduct } from "../data/productData";
+import { localizeProduct, type VerifiedProduct } from "../data/units";
 import { useLanguage } from "../contexts/LanguageContext";
 
 interface ProductCardProps {

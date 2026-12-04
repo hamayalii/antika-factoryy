@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useParams, Link, useLocation } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Home, ChevronLeft, ChevronRight, Layers, MessageCircle, PhoneCall, Mail, HelpCircle } from "lucide-react";
-import { getCategoryBySlug, getProductsByCategory, isHouseCategory, isKoshkCategory, localizeCategory } from "../data/productData";
+import { getCategoryBySlug, getProductsByCategory, isHouseCategory, isKoshkCategory, localizeCategory } from "../data/units";
 import { ProductCard } from "../components/ProductCard";
 import { Reveal } from "../components/Reveal";
 import { SEO } from "../components/SEO";

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node generateRobotsTxt.js",
+    "build": "vite build && node generateRobotsTxt.js && node scripts/validate-units.mjs",
+    "validate:units": "node scripts/validate-units.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -27,6 +28,7 @@
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "5.1.1",
+    "ajv": "^8.17.1",
     "babel-plugin-react-remove-properties": "^0.3.1",
     "tailwindcss": "4.1.17",
     "terser": "^5.51.2",

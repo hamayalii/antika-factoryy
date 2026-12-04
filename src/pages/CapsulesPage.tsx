@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Home, ChevronLeft, ChevronRight, Layers, MessageCircle, PhoneCall, Mail, ArrowLeft, ArrowRight, Home as HomeIcon } from "lucide-react";
-import { capsuleCategories, capsuleProducts, localizeCategory } from "../data/productData";
+import { capsuleCategories, capsuleProducts, localizeCategory } from "../data/units";
 import { ProductCard } from "../components/ProductCard";
 import { Reveal } from "../components/Reveal";
 import { SEO } from "../components/SEO";

@@ -1,3 +1,7 @@
 /ai-catalog.json  /ai-catalog.json  200
 /llms.txt        /llms.txt        200
+
+# /data/units.json and /data/units.schema.json are static files. Unforced
+# redirects never shadow an existing file, so they are served as real JSON and
+# never reach the SPA fallback below.
 /*                /index.html       200

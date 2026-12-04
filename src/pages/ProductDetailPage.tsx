@@ -21,7 +21,7 @@ import {
   Square,
   Clock,
 } from "lucide-react";
-import { getProductBySlug, getRelatedProducts, getCategoryBySlug, isHouseProduct, isKoshkProduct, productColorPalette, customColorGradient, buildColorInquiry, localizeProduct, localizeCategory, localizeColorLabel, ProductColorOption } from "../data/productData";
+import { getProductBySlug, getRelatedProducts, getCategoryBySlug, isHouseProduct, isKoshkProduct, productColorPalette, customColorGradient, buildColorInquiry, localizeProduct, localizeCategory, localizeColorLabel, ProductColorOption } from "../data/units";
 import { VerificationPlaceholder } from "../components/VerificationPlaceholder";
 import { Reveal } from "../components/Reveal";
 import { SeoHead } from "../components/SeoHead";

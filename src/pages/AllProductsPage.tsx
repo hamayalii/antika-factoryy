@@ -22,7 +22,7 @@ import {
   koshkProducts,
   lightingProducts,
   shelvesProducts,
-} from "../data/productData";
+} from "../data/units";
 import { ProductCard } from "../components/ProductCard";
 import { Reveal } from "../components/Reveal";
 import { SEO } from "../components/SEO";

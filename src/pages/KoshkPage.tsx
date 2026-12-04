@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { koshkCategories, koshkProducts, localizeCategory } from "../data/productData";
+import { koshkCategories, koshkProducts, localizeCategory } from "../data/units";
 import { ProductCard } from "../components/ProductCard";
 import { Reveal } from "../components/Reveal";
 import { SEO } from "../components/SEO";

@@ -1,4 +1,4 @@
-import type { VerifiedProduct } from "../data/productData";
+import type { VerifiedProduct } from "../data/units";
 
 const siteUrl = import.meta.env.VITE_SITE_URL || "https://antika-factory.netlify.app";
 

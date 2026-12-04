@@ -15,7 +15,7 @@ import {
   ArrowRight,
   Box,
 } from "lucide-react";
-import { houseCategories, houseProducts, localizeCategory } from "../data/productData";
+import { houseCategories, houseProducts, localizeCategory } from "../data/units";
 import { ProductCard } from "../components/ProductCard";
 import { Reveal } from "../components/Reveal";
 import { SEO } from "../components/SEO";

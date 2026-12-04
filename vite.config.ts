@@ -1,6 +1,9 @@
+import fs from "node:fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { loadEnv } from "vite";
+import { buildUnitsCatalog } from "./src/data/units";
+import { buildUnitsSchema } from "./src/data/units.schema";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
@@ -14,10 +17,47 @@ const __dirname = path.dirname(__filename);
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
-  const siteUrl = env.VITE_SITE_URL || "https://antika-factory.netlify.app";
+  const siteUrl =
+    process.env.SITE_URL ||
+    env.SITE_URL ||
+    env.VITE_SITE_URL ||
+    "https://antika-factory.netlify.app";
 
   return {
   plugins: [
+    {
+      name: "antika-units-catalog",
+      generateBundle() {
+        const catalog = buildUnitsCatalog(siteUrl, new Date());
+        const schema = buildUnitsSchema(siteUrl);
+        this.emitFile({
+          type: "asset",
+          fileName: "data/units.json",
+          source: `${JSON.stringify(catalog, null, 2)}\n`,
+        });
+        this.emitFile({
+          type: "asset",
+          fileName: "data/units.schema.json",
+          source: `${JSON.stringify(schema, null, 2)}\n`,
+        });
+      },
+      closeBundle() {
+        // Sitemap files must never advertise the machine-only /data/ tree.
+        const sitemapPath = path.resolve(__dirname, "dist/sitemap.xml");
+        try {
+          if (fs.existsSync(sitemapPath)) {
+            const sitemap = fs.readFileSync(sitemapPath, "utf8");
+            const filtered = sitemap.replace(
+              /<url>\s*<loc>[^<]*\/data\/[^<]*<\/loc>[\s\S]*?<\/url>\s*/gi,
+              ""
+            );
+            if (filtered !== sitemap) fs.writeFileSync(sitemapPath, filtered, "utf8");
+          }
+        } catch {
+          // A missing or read-only sitemap must not break the build.
+        }
+      },
+    },
     react({
       babel: {
         plugins: [
@@ -56,7 +96,7 @@ export default defineConfig(({ mode }) => {
       deleteOriginFile: false
     }),
     sitemap({
-      baseUrl: process.env.VITE_SITE_URL || 'https://antika-factory.netlify.app',
+      baseUrl: siteUrl,
       routes: [
         '/',
         '/about',
